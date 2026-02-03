@@ -8,9 +8,8 @@ public class CardPayment implements PaymentMethod{
 
     @Override
     public boolean pay(int amount) {
-        if(amount > 50000) {
-            System.out.println("Invalid amount for Card Payment.");
-            return false;
+        if(amount > 50000 || amount <= 0) {
+            throw new IllegalArgumentException("Invalid amount for Card Payment.");
         }
         System.out.println("Paid " + amount + " using Card Payment.");
         return true;
@@ -18,4 +17,5 @@ public class CardPayment implements PaymentMethod{
     public void refund(int amount) {
         System.out.println("Refunded " + amount + " to Card Payment.");
     }
+
 }
