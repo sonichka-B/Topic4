@@ -15,4 +15,7 @@ public class CardPayment implements PaymentMethod{
         System.out.println("Paid " + amount + " using Card Payment.");
         return true;
     }
+    public void refund(int amount) {
+        System.out.println("Refunded " + amount + " to Card Payment.");
+    }
 }
