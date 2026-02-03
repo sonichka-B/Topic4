@@ -2,6 +2,7 @@ package Homework;
 
 public class Main {
     public static void main(String[] args) {
+       System.out.println("=== PaymentService Demo ===");
         PaymentMethod cardPayment = new CardPayment();
         PaymentMethod payPalPayment = new PayPalPayment();
         PaymentMethod cryptoPayment = new CryptoPayment();
@@ -17,5 +18,9 @@ public class Main {
         System.out.println("\nUsing " + cryptoPayment.name());
         cryptoPayment.pay(12);
         cryptoPayment.pay(15);
+
+        System.out.println("=== Notifier Demo ===");
+        BaseNotifier n = new EmailNotifier();
+        n.notifyUser("Hello");
     }
 }
